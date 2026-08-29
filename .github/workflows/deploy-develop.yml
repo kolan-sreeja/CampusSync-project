@@ -1,0 +1,72 @@
+name: Deploy Develop
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+concurrency:
+  group: unibooking-deploy-develop
+  cancel-in-progress: false
+
+jobs:
+  deploy-develop:
+    runs-on: [self-hosted, Linux, X64, unibooking-deploy]
+
+    steps:
+      - name: Notify Discord - deployment started
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.username || github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL is not set; skip Discord notification."
+            exit 0
+          fi
+
+          short_sha="${GITHUB_SHA:0:7}"
+          curl -sS -H "Content-Type: application/json" \
+            -d "{\"content\":\"🚀 **Deploy develop đang chạy**\\n**Trạng thái:** ⏳ Đang chạy\\n**Nhánh:** \`develop\`\\n**Tác giả:** \`${COMMIT_AUTHOR}\`\\n**Commit:** [\`${short_sha}\`](${COMMIT_URL})\\n**Log:** [Xem GitHub Actions](${RUN_URL})\"}" \
+            "$DISCORD_WEBHOOK_URL" || echo "Cannot send Discord notification."
+
+      - name: Deploy develop branch on VPS
+        run: deploy-unibooking develop
+
+      - name: Notify Discord - deployment succeeded
+        if: success()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.username || github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL is not set; skip Discord notification."
+            exit 0
+          fi
+
+          short_sha="${GITHUB_SHA:0:7}"
+          curl -sS -H "Content-Type: application/json" \
+            -d "{\"content\":\"✅ **Deploy develop thành công**\\n**Trạng thái:** ✅ Thành công\\n**Nhánh:** \`develop\`\\n**Tác giả:** \`${COMMIT_AUTHOR}\`\\n**Commit:** [\`${short_sha}\`](${COMMIT_URL})\\n**Ứng dụng:** https://unibooking.hinadau.vip\\n**Log:** [Xem GitHub Actions](${RUN_URL})\"}" \
+            "$DISCORD_WEBHOOK_URL" || echo "Cannot send Discord notification."
+
+      - name: Notify Discord - deployment failed
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.username || github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL is not set; skip Discord notification."
+            exit 0
+          fi
+
+          short_sha="${GITHUB_SHA:0:7}"
+          curl -sS -H "Content-Type: application/json" \
+            -d "{\"content\":\"❌ **Deploy develop thất bại**\\n**Trạng thái:** ❌ Thất bại\\n**Nhánh:** \`develop\`\\n**Tác giả:** \`${COMMIT_AUTHOR}\`\\n**Commit:** [\`${short_sha}\`](${COMMIT_URL})\\n**Log:** [Xem lỗi trong GitHub Actions](${RUN_URL})\"}" \
+            "$DISCORD_WEBHOOK_URL" || echo "Cannot send Discord notification."

@@ -1,0 +1,252 @@
+.u08-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.u08-page-header {
+  border-bottom: 1px solid rgba(195, 198, 211, 0.45);
+  padding-bottom: 16px;
+}
+
+.u08-page-header h1 {
+  margin: 0;
+  color: var(--on-surface);
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.u08-page-header p,
+.u08-list-header p {
+  margin-top: 4px;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+
+.u08-list-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.u08-list-header h2 {
+  margin: 0;
+  color: var(--on-surface);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.u08-mark-all-button,
+.u08-outline-button,
+.u08-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.u08-mark-all-button,
+.u08-link-button {
+  width: fit-content;
+  border: 0;
+  color: var(--primary-container);
+  background: transparent;
+}
+
+.u08-mark-all-button:hover:not(:disabled),
+.u08-link-button:hover:not(:disabled) {
+  background: rgba(11, 78, 162, 0.08);
+}
+
+.u08-outline-button {
+  border: 1px solid var(--primary-container);
+  color: var(--primary-container);
+  background: transparent;
+}
+
+.u08-outline-button:hover:not(:disabled) {
+  background: var(--primary-fixed);
+}
+
+.u08-mark-all-button:disabled,
+.u08-outline-button:disabled,
+.u08-link-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.u08-list-card {
+  overflow: hidden;
+  border: 1px solid rgba(195, 198, 211, 0.5);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(11, 78, 162, 0.05);
+}
+
+.u08-notification-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: 1px solid rgba(195, 198, 211, 0.28);
+  padding: 16px;
+  transition: background-color 0.15s ease;
+}
+
+.u08-notification-item:last-child {
+  border-bottom: 0;
+}
+
+.u08-notification-item:hover {
+  background: var(--surface-container);
+}
+
+.u08-notification-item.is-unread {
+  background: var(--surface-container-low);
+}
+
+.u08-notification-item.is-read {
+  background: var(--surface);
+  opacity: 0.76;
+}
+
+.u08-notification-main {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-width: 0;
+}
+
+.u08-notification-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.u08-notification-icon.approved {
+  color: #006b5f;
+  background: rgba(0, 107, 95, 0.1);
+}
+
+.u08-notification-icon.rejected {
+  color: var(--error);
+  background: rgba(186, 26, 26, 0.1);
+}
+
+.u08-notification-icon.reminder,
+.u08-notification-icon.info {
+  color: var(--on-surface-variant);
+  background: var(--surface-variant);
+}
+
+.u08-notification-content {
+  min-width: 0;
+}
+
+.u08-notification-content h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--on-surface);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+}
+
+.u08-notification-content h3 span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--primary-container);
+}
+
+.u08-notification-content p {
+  margin-top: 4px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.u08-notification-content time {
+  display: block;
+  margin-top: 8px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.u08-notification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 56px;
+}
+
+.u08-state-message,
+.u08-empty-state,
+.u08-error-card {
+  padding: 32px 16px;
+  color: var(--on-surface-variant);
+  text-align: center;
+}
+
+.u08-empty-state {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+}
+
+.u08-empty-state .material-symbols-outlined {
+  color: var(--outline);
+  font-size: 36px;
+}
+
+.u08-empty-state strong {
+  color: var(--on-surface);
+}
+
+.u08-error-card {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+}
+
+.u08-error-card p {
+  color: var(--error);
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .u08-list-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .u08-notification-item {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .u08-notification-actions {
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    padding-left: 0;
+  }
+}

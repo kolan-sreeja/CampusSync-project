@@ -1,0 +1,63 @@
+:root {
+  --background: #f9f9ff;
+  --surface: #ffffff;
+  --surface-container-low: #f1f3ff;
+  --primary: #00377a;
+  --primary-container: #0b4ea2;
+  --primary-fixed: #d8e2ff;
+  --on-primary: #ffffff;
+  --on-surface: #141b2b;
+  --on-surface-variant: #424752;
+  --outline: #737783;
+  --outline-variant: #c3c6d3;
+  --error: #ba1a1a;
+  --font-body: Inter, 'Segoe UI', Arial, sans-serif;
+  --font-heading: Manrope, Inter, 'Segoe UI', Arial, sans-serif;
+  font: 16px/1.5 var(--font-body);
+  color: var(--on-surface);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-body);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 0;
+  color: var(--on-surface);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  line-height: 1.18;
+}
+
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+p {
+  margin: 0;
+}
+
+.app-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--on-surface-variant);
+}

@@ -1,0 +1,594 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--on-surface);
+}
+
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  height: 100vh;
+  border-right: 1px solid rgba(195, 198, 211, 0.22);
+  background: #051a53;
+  color: #ffffff;
+  transition: transform 180ms ease;
+}
+
+.sidebar-brand {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 30px 24px 34px;
+}
+
+.sidebar-brand strong {
+  display: block;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 34px;
+}
+
+.sidebar-brand div > span {
+  color: #dce2f7;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.brand-icon {
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.sidebar-close {
+  display: none;
+}
+
+.sidebar-close .material-symbols-outlined {
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  border-left: 4px solid transparent;
+  border-radius: 0 6px 6px 0;
+  padding: 0 16px;
+  color: #dce2f7;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  border-left-color: #4fdbc8;
+  background: rgba(79, 219, 200, 0.12);
+  color: #71f8e4;
+  font-weight: 600;
+}
+
+.sidebar-link .material-symbols-outlined {
+  font-size: 21px;
+}
+
+.sidebar-utilities {
+  border-top: 1px solid rgba(195, 198, 211, 0.18);
+  padding: 14px 8px 18px;
+}
+
+.sidebar-logout-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 0 6px 6px 0;
+  padding: 0 16px;
+  background: transparent;
+  color: #dce2f7;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sidebar-logout-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sidebar-logout-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.sidebar-logout-button .material-symbols-outlined {
+  font-size: 21px;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.app-main {
+  display: flex;
+  min-height: 100vh;
+  margin-left: 260px;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--outline-variant);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 14px 32px;
+  backdrop-filter: blur(12px);
+}
+
+.app-header-left,
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.app-header-left h2 {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.app-header-kicker {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-date {
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.user-chip-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  text-align: right;
+}
+
+.user-chip-text span,
+.user-chip-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-chip-text span {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-chip-text small {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #d8e2ff;
+  border-radius: 50%;
+  background: #0b4ea2;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.icon-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.icon-button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--primary);
+}
+
+.icon-button:hover {
+  background: var(--surface-container-low);
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+.app-content {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  flex: 1;
+  padding: 32px;
+}
+
+.page-section {
+  display: grid;
+  gap: 24px;
+}
+
+.page-section h1 {
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.account-page {
+  display: grid;
+  gap: 28px;
+}
+
+.account-page h1 {
+  color: var(--on-surface);
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 404px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.account-profile-card,
+.account-detail-card {
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(11, 78, 162, 0.05);
+}
+
+.account-profile-card {
+  display: flex;
+  min-height: 336px;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  text-align: center;
+}
+
+.account-avatar {
+  display: grid;
+  width: 126px;
+  height: 126px;
+  place-items: center;
+  border: 2px solid rgba(11, 78, 162, 0.2);
+  border-radius: 8px;
+  background: var(--surface-container-low);
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 700;
+}
+
+.account-profile-card h2 {
+  margin: 26px 0 10px;
+  color: var(--on-surface);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.account-role-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: rgba(0, 107, 95, 0.1);
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.account-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  margin-top: auto;
+  border: 1px solid rgba(186, 26, 26, 0.7);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--error);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-logout-button:hover:not(:disabled) {
+  background: var(--error-container);
+}
+
+.account-logout-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
+
+.account-logout-button .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.account-detail-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 336px;
+  padding: 32px;
+}
+
+.account-detail-card h2 {
+  margin: 0 0 28px;
+  border-bottom: 1px solid var(--surface-container-low);
+  padding-bottom: 18px;
+  color: var(--on-surface);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.account-detail-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 48px;
+  margin: 0;
+}
+
+.account-detail-list dt {
+  margin-bottom: 6px;
+  color: var(--outline);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.account-detail-list dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--on-surface);
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.user-summary {
+  display: grid;
+  width: min(100%, 720px);
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 22px rgba(20, 27, 43, 0.06);
+}
+
+.user-summary div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.user-summary div:last-child {
+  border-bottom: 0;
+}
+
+.user-summary dt {
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+
+.user-summary dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--on-surface);
+  overflow-wrap: anywhere;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  border-top: 1px solid var(--outline-variant);
+  padding: 14px 32px 18px;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close {
+    display: grid;
+    color: #ffffff;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: block;
+    border: 0;
+    background: rgba(20, 27, 43, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  .sidebar-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+  }
+
+  .app-header {
+    align-items: flex-start;
+    padding: 14px 18px;
+  }
+
+  .app-header-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .user-chip-text {
+    max-width: 220px;
+  }
+
+  .app-content {
+    padding: 24px 18px;
+  }
+
+  .app-footer {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .app-header-left,
+  .app-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .app-date {
+    display: none;
+  }
+
+  .user-chip-text {
+    max-width: 170px;
+    text-align: left;
+  }
+
+  .page-section h1 {
+    font-size: 1.55rem;
+  }
+
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-profile-card,
+  .account-detail-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .account-detail-list {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .user-summary div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
